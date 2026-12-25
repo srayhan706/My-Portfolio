@@ -1,88 +1,102 @@
 import { asList } from '../utils/format'
-import { Building, Graduation } from './ui/Icons'
-import Section from './ui/Section'
+import { Building, Calendar, Graduation, MapPin } from './ui/Icons'
+import Section, { Reveal, SubHeading } from './ui/Section'
 
 function Entry({ entry, order }) {
-  const { title, org, location, period, note, points } = entry
+  const { Icon, title, org, location, period, note, points } = entry
   const current = /present/i.test(period ?? '')
 
   return (
-    <li className="card reveal flex gap-5 p-6 md:p-7" style={{ '--i': order }}>
-      <span className="hidden h-11 w-11 shrink-0 place-items-center rounded-xl bg-raised text-muted sm:grid">
-        <entry.Icon size={20} />
+    <li className="reveal relative pl-12 sm:pl-16" style={{ '--i': order }}>
+      {/* Marker on the timeline */}
+      <span className="absolute top-6 left-0 grid h-9 w-9 place-items-center rounded-full border border-gray-200 bg-white text-blue-600 shadow-sm sm:left-1 dark:border-neutral-700 dark:bg-neutral-900 dark:text-blue-400">
+        <Icon size={17} />
       </span>
-      <div className="min-w-0 flex-1">
-        <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-2">
-          <div>
-            <h3 className="text-lg font-semibold leading-snug tracking-tight">{title}</h3>
-            <p className="mt-1 text-[15px] text-muted">{[org, location].filter(Boolean).join(' · ')}</p>
-          </div>
-          <p className="flex items-center gap-2.5 pt-1 font-mono text-xs text-muted">
-            {current && (
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-2 py-0.5 font-sans text-[11px] font-medium text-accent">Current</span>
-            )}
+
+      <article className="card card-hover group p-6 sm:p-7">
+        <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-gray-600 dark:text-gray-400">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-3 py-1 text-blue-700 dark:bg-blue-500/10 dark:text-blue-300">
+            <Calendar size={13} />
             {period}
-          </p>
+          </span>
+          {current && (
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-60" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+              </span>
+              Current
+            </span>
+          )}
         </div>
-        {note && <p className="mt-3 text-sm text-muted">{note}</p>}
+
+        <h4 className="mt-4 text-xl font-semibold text-gray-900 dark:text-white">{title}</h4>
+        <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[15px] text-gray-600 dark:text-gray-400">
+          <span className="font-medium text-gray-800 dark:text-gray-200">{org}</span>
+          {location && (
+            <span className="inline-flex items-center gap-1">
+              <MapPin size={14} />
+              {location}
+            </span>
+          )}
+        </p>
+        {note && <p className="mt-3 inline-block rounded-lg bg-amber-50 px-3 py-1 text-sm font-medium text-amber-800 dark:bg-amber-500/10 dark:text-amber-300">{note}</p>}
+
         {points?.length > 0 && (
-          <ul className="mt-5 space-y-2.5 border-t border-line pt-5">
+          <ul className="mt-5 space-y-2.5 border-t border-gray-100 pt-5 dark:border-neutral-800">
             {points.map((p) => (
-              <li key={p} className="flex gap-3 text-[15px] leading-relaxed text-muted">
-                <span aria-hidden className="mt-[0.65em] h-1 w-1 shrink-0 rounded-full bg-accent" />
+              <li key={p} className="flex gap-3 text-[15px] leading-relaxed text-gray-700 dark:text-gray-300">
+                <span aria-hidden className="mt-[0.6em] h-1.5 w-1.5 shrink-0 rounded-full bg-amber-500 dark:bg-amber-400" />
                 {p}
               </li>
             ))}
           </ul>
         )}
-      </div>
+      </article>
     </li>
   )
 }
 
-export default function Experience({ index, experience, education }) {
-  const jobs = asList(experience)
-  const schools = asList(education)
+function Timeline({ title, entries }) {
+  return (
+    <Reveal>
+      <SubHeading>{title}</SubHeading>
+      <ol className="relative space-y-6">
+        <span aria-hidden className="draw-y absolute top-2 bottom-2 left-[17px] w-0.5 rounded-full bg-linear-to-b from-blue-500 via-cyan-400 to-amber-400 sm:left-[21px]" />
+        {entries.map((e, i) => (
+          <Entry key={`${e.title}-${e.org}`} entry={e} order={i + 1} />
+        ))}
+      </ol>
+    </Reveal>
+  )
+}
+
+export default function Experience({ experience, education }) {
+  const jobs = asList(experience).map((e) => ({
+    Icon: Building,
+    title: e.role,
+    org: e.organization,
+    location: e.location,
+    period: e.period,
+    points: e.highlights,
+  }))
+  const schools = asList(education).map((e) => ({
+    Icon: Graduation,
+    title: e.degree,
+    org: e.institution,
+    location: e.location,
+    period: e.period,
+    note: e.cgpa && `CGPA ${e.cgpa}`,
+  }))
 
   if (!jobs.length && !schools.length) return null
 
   return (
-    <Section id="experience" index={index} title="Experience" intro="Where I work now and where I studied.">
-      {jobs.length > 0 && (
-        <ol className="space-y-4">
-          {jobs.map((e, i) => (
-            <Entry
-              key={`${e.role}-${e.organization}`}
-              entry={{ Icon: Building, title: e.role, org: e.organization, location: e.location, period: e.period, points: e.highlights }}
-              order={i}
-            />
-          ))}
-        </ol>
-      )}
-
-      {schools.length > 0 && (
-        <>
-          <h3 className="eyebrow reveal mb-4 mt-12" style={{ '--i': jobs.length }}>
-            Education
-          </h3>
-          <ol className="space-y-4">
-            {schools.map((e, i) => (
-              <Entry
-                key={`${e.degree}-${e.institution}`}
-                entry={{
-                  Icon: Graduation,
-                  title: e.degree,
-                  org: e.institution,
-                  location: e.location,
-                  period: e.period,
-                  note: e.cgpa && `CGPA ${e.cgpa}`,
-                }}
-                order={jobs.length + i + 1}
-              />
-            ))}
-          </ol>
-        </>
-      )}
+    <Section id="experience" title="Experience & Education" grouped>
+      <div className="mx-auto max-w-4xl space-y-14">
+        {jobs.length > 0 && <Timeline title="Work Experience" entries={jobs} />}
+        {schools.length > 0 && <Timeline title="Education" entries={schools} />}
+      </div>
     </Section>
   )
 }

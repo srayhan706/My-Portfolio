@@ -1,80 +1,114 @@
-import { asList, pad } from '../utils/format'
-import { ArrowUpRight, Codeforces, LeetCode, Users } from './ui/Icons'
-import Section from './ui/Section'
+import { asList } from '../utils/format'
+import { ArrowUpRight, Calendar, Codeforces, LeetCode, MapPin, Trophy, Users } from './ui/Icons'
+import Section, { Reveal, SubHeading } from './ui/Section'
 
 const JUDGES = [
-  { key: 'leetcode', name: 'LeetCode', Icon: LeetCode },
-  { key: 'codeforces', name: 'Codeforces', Icon: Codeforces },
+  { key: 'leetcode', name: 'LeetCode', Icon: LeetCode, tint: 'text-amber-500' },
+  { key: 'codeforces', name: 'Codeforces', Icon: Codeforces, tint: 'text-blue-500' },
 ]
 
-export default function Leadership({ index, leadership, competitiveProgramming }) {
+function RoleCard({ role, order }) {
+  return (
+    <article style={{ '--i': order }} className="rise card card-hover group overflow-hidden">
+      <div className="relative overflow-hidden bg-neutral-950 p-6 sm:p-8">
+        <div aria-hidden className="absolute inset-0 bg-radial-[at_85%_10%] from-amber-500/35 via-amber-400/5 to-transparent transition-transform duration-700 group-hover:scale-125" />
+        <div className="relative flex flex-wrap items-start justify-between gap-4">
+          <div>
+            <span className="badge">
+              <Users size={12} />
+              {role.role}
+            </span>
+            <h4 className="mt-4 text-2xl font-bold tracking-tight text-white">{role.organization}</h4>
+            <p className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-gray-300">
+              {[role.institution, role.location].filter(Boolean).length > 0 && (
+                <span className="inline-flex items-center gap-1.5">
+                  <MapPin size={14} />
+                  {[role.institution, role.location].filter(Boolean).join(', ')}
+                </span>
+              )}
+              {role.period && (
+                <span className="inline-flex items-center gap-1.5">
+                  <Calendar size={14} />
+                  {role.period}
+                </span>
+              )}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div className="p-6 sm:p-8">
+        {role.description && <p className="leading-relaxed text-gray-700 dark:text-gray-300">{role.description}</p>}
+        {role.highlights?.length > 0 && (
+          <ul className="mt-6 grid gap-4 md:grid-cols-3">
+            {role.highlights.map((h) => (
+              <li key={h} className="rounded-xl border border-gray-200 bg-gray-50 p-4 dark:border-neutral-800 dark:bg-neutral-950">
+                <Trophy size={18} className="text-amber-500 dark:text-amber-400" />
+                <p className="mt-3 text-sm leading-relaxed text-gray-700 dark:text-gray-300">{h}</p>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </article>
+  )
+}
+
+function RatingCard({ judge, order }) {
+  const Tag = judge.profile ? 'a' : 'div'
+
+  return (
+    <Tag
+      {...(judge.profile ? { href: judge.profile, target: '_blank', rel: 'noopener noreferrer' } : {})}
+      style={{ '--i': order }}
+      className="rise card card-hover group flex items-center gap-5 p-6"
+    >
+      <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-gray-100 dark:bg-neutral-800">
+        <judge.Icon size={28} className={`${judge.tint} icon-wave`} />
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="block text-sm font-medium text-gray-600 dark:text-gray-400">{judge.name}</span>
+        <span className="block text-3xl font-bold tracking-tight text-gray-900 dark:text-white">{judge.max_rating}</span>
+        <span className="block text-sm text-gray-500">
+          Max rating{judge.username ? ` · @${judge.username}` : ''}
+        </span>
+      </span>
+      {judge.profile && (
+        <ArrowUpRight size={18} className="shrink-0 text-gray-400 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-amber-500" />
+      )}
+    </Tag>
+  )
+}
+
+export default function Leadership({ leadership, competitiveProgramming }) {
   const roles = asList(leadership)
   const ratings = JUDGES.map((j) => ({ ...j, ...competitiveProgramming?.[j.key] })).filter((j) => j.max_rating)
 
   if (!roles.length && !ratings.length) return null
 
   return (
-    <Section id="leadership" index={index} title="Beyond the code" intro="Leadership, community work, and problem solving.">
-      <div className="space-y-4">
-        {roles.map((l, i) => (
-          <article key={`${l.role}-${l.organization}`} className="card reveal overflow-hidden" style={{ '--i': i }}>
-            <div className="flex gap-5 p-6 md:p-7">
-              <span className="hidden h-11 w-11 shrink-0 place-items-center rounded-xl bg-raised text-muted sm:grid">
-                <Users size={20} />
-              </span>
-              <div className="min-w-0 flex-1">
-                <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-2">
-                  <div>
-                    <h3 className="text-lg font-semibold leading-snug tracking-tight">
-                      {l.role}, {l.organization}
-                    </h3>
-                    <p className="mt-1 text-[15px] text-muted">{[l.institution, l.location].filter(Boolean).join(' · ')}</p>
-                  </div>
-                  <p className="pt-1 font-mono text-xs text-muted">{l.period}</p>
-                </div>
-                {l.description && <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-muted">{l.description}</p>}
-              </div>
+    <Section id="leadership" title="Leadership & Achievements" grouped>
+      <div className="mx-auto max-w-5xl space-y-14">
+        {roles.length > 0 && (
+          <Reveal>
+            <SubHeading>Leadership</SubHeading>
+            <div className="space-y-6">
+              {roles.map((r, i) => (
+                <RoleCard key={`${r.role}-${r.organization}`} role={r} order={i} />
+              ))}
             </div>
-
-            {l.highlights?.length > 0 && (
-              <ol className="grid gap-6 border-t border-line bg-raised/50 p-6 md:grid-cols-3 md:p-7">
-                {l.highlights.map((h, n) => (
-                  <li key={h}>
-                    <span className="font-mono text-xs text-accent">{pad(n + 1)}</span>
-                    <p className="mt-2 text-sm leading-relaxed text-muted">{h}</p>
-                  </li>
-                ))}
-              </ol>
-            )}
-          </article>
-        ))}
+          </Reveal>
+        )}
 
         {ratings.length > 0 && (
-          <div className="grid gap-4 sm:grid-cols-2">
-            {ratings.map((r, i) => {
-              const Tag = r.profile ? 'a' : 'div'
-              return (
-                <Tag
-                  key={r.key}
-                  {...(r.profile ? { href: r.profile, target: '_blank', rel: 'noopener noreferrer' } : {})}
-                  className={`card reveal group block p-6 md:p-7 ${r.profile ? 'card-hover' : ''}`}
-                  style={{ '--i': roles.length + i }}
-                >
-                  <p className="flex items-center justify-between text-sm text-muted">
-                    <span className="flex items-center gap-2">
-                      <r.Icon size={17} />
-                      {r.name}
-                    </span>
-                    {r.profile && <ArrowUpRight size={15} className="transition-colors group-hover:text-accent" />}
-                  </p>
-                  <p className="mt-5 text-4xl font-semibold tracking-[-0.03em]">{r.max_rating}</p>
-                  <p className="mt-1.5 text-sm text-muted">
-                    Max rating{r.username ? ` · @${r.username}` : ''}
-                  </p>
-                </Tag>
-              )
-            })}
-          </div>
+          <Reveal>
+            <SubHeading>Competitive Programming</SubHeading>
+            <div className="grid gap-6 sm:grid-cols-2">
+              {ratings.map((r, i) => (
+                <RatingCard key={r.key} judge={r} order={i} />
+              ))}
+            </div>
+          </Reveal>
         )}
       </div>
     </Section>

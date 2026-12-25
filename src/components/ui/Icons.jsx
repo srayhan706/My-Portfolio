@@ -1,3 +1,5 @@
+export { SiCodeforces as Codeforces, SiLeetcode as LeetCode } from 'react-icons/si'
+
 const base = {
   width: 16,
   height: 16,
@@ -59,26 +61,6 @@ export function LinkedIn(props) {
     <Stroke {...props}>
       <rect x="3" y="3" width="18" height="18" rx="3" />
       <path d="M8 10.5V16M8 7.75v.01M11.5 16v-3.25c0-1.25.9-2.25 2.1-2.25s2.15 1 2.15 2.25V16M11.5 10.5V16" />
-    </Stroke>
-  )
-}
-
-export function LeetCode(props) {
-  return (
-    <Stroke {...props}>
-      <path d="M14.5 4L7 11.5a2.1 2.1 0 000 3L10.5 18a2.1 2.1 0 003 0l2-2" />
-      <path d="M10.5 12.75H19" />
-      <path d="M8 9l3.5-3.5a2.1 2.1 0 013 0l1.5 1.5" />
-    </Stroke>
-  )
-}
-
-export function Codeforces(props) {
-  return (
-    <Stroke {...props}>
-      <rect x="3.5" y="9" width="4" height="11" rx="1" />
-      <rect x="10" y="4" width="4" height="16" rx="1" />
-      <rect x="16.5" y="12" width="4" height="8" rx="1" />
     </Stroke>
   )
 }
@@ -173,6 +155,48 @@ export function MapPin(props) {
     <Stroke {...props}>
       <path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0113 0c0 5.4-6.5 11-6.5 11z" />
       <circle cx="12" cy="10" r="2.3" />
+    </Stroke>
+  )
+}
+
+export function Calendar(props) {
+  return (
+    <Stroke {...props}>
+      <rect x="3" y="4.5" width="18" height="16.5" rx="2.5" />
+      <path d="M3 9.5h18M8 2.5v4M16 2.5v4" />
+    </Stroke>
+  )
+}
+
+export function FileText(props) {
+  return (
+    <Stroke {...props}>
+      <path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8l-5-5z" />
+      <path d="M14 3v5h5M9 13h6M9 17h6" />
+    </Stroke>
+  )
+}
+
+export function Star(props) {
+  return (
+    <Stroke {...props}>
+      <path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9L12 3.5z" />
+    </Stroke>
+  )
+}
+
+export function Trophy(props) {
+  return (
+    <Stroke {...props}>
+      <path d="M8 4h8v5a4 4 0 01-8 0V4zM8 6H5a2 2 0 000 4h3M16 6h3a2 2 0 010 4h-3M12 13v4M8.5 21h7M10 17h4l.5 4h-5l.5-4z" />
+    </Stroke>
+  )
+}
+
+export function ArrowRight(props) {
+  return (
+    <Stroke {...props}>
+      <path d="M5 12h14M13 6l6 6-6 6" />
     </Stroke>
   )
 }

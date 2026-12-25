@@ -5,44 +5,23 @@
 @theme {
   --font-sans: "Geist", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-
-  --color-page: #fafafa;
-  --color-surface: #ffffff;
-  --color-raised: #f1f2f4;
-  --color-ink: #0e1116;
-  --color-muted: #565e6c;
-  --color-faint: #8a92a0;
-  --color-line: #e4e6ea;
-  --color-accent: #2f55d4;
-  --color-accent-soft: #e9eeff;
-  --color-positive: #1a9f5c;
+  --font-script: "Dancing Script", cursive;
+  --font-roboto: "Roboto", "Geist", Arial, sans-serif;
 }
 
-/* Dark theme: same tokens, set by the toggle in Nav (and the inline script in index.html). */
+/* Dark theme is set by the toggle in Nav (and the inline script in index.html). */
 [data-theme="dark"] {
-  --color-page: #0a0c10;
-  --color-surface: #111419;
-  --color-raised: #191d24;
-  --color-ink: #eceef2;
-  --color-muted: #a2a9b6;
-  --color-faint: #6c7482;
-  --color-line: #232831;
-  --color-accent: #8ea8ff;
-  --color-accent-soft: #171f38;
-  --color-positive: #3fcf8e;
   color-scheme: dark;
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5.5rem;
+  scroll-padding-top: 5rem;
 }
 
 body {
   margin: 0;
   min-height: 100vh;
-  background-color: var(--color-page);
-  color: var(--color-ink);
   font-family: var(--font-sans);
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
@@ -50,80 +29,65 @@ body {
   transition:
     background-color 0.3s ease,
     color 0.3s ease;
+  @apply bg-white text-gray-900 dark:bg-black dark:text-gray-100;
 }
 
 ::selection {
-  background: var(--color-accent);
-  color: var(--color-page);
+  @apply bg-blue-600 text-white dark:bg-blue-400 dark:text-black;
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 3px;
-  border-radius: 4px;
+  @apply rounded outline-2 outline-offset-2 outline-blue-500;
 }
 
 @layer components {
   .shell {
-    @apply mx-auto w-full max-w-[1120px] px-5 sm:px-8;
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
   }
 
   .card {
-    @apply rounded-2xl border border-line bg-surface;
+    @apply rounded-2xl border border-gray-200 bg-white shadow-md transition-all duration-500 ease-out dark:border-neutral-800 dark:bg-neutral-900;
   }
 
   .card-hover {
-    @apply transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:border-accent/50;
-  }
-
-  .card-hover:hover {
-    box-shadow: 0 18px 40px -28px color-mix(in srgb, var(--color-ink) 45%, transparent);
+    @apply hover:-translate-y-1.5 hover:border-amber-400/60 hover:shadow-2xl dark:hover:border-amber-400/40;
   }
 
   .btn {
-    @apply inline-flex h-11 items-center justify-center gap-2 rounded-full px-5 text-sm font-medium whitespace-nowrap transition-all duration-200;
+    @apply inline-flex h-11 items-center justify-center gap-2 rounded-full px-6 text-sm font-medium whitespace-nowrap transition-all duration-300 active:scale-95;
   }
 
   .btn-primary {
-    @apply bg-ink text-page hover:-translate-y-0.5 hover:opacity-90;
+    @apply bg-gray-900 text-white shadow-md shadow-black/15 hover:scale-105 hover:bg-black hover:shadow-lg hover:shadow-black/25 dark:bg-white dark:text-gray-900 dark:hover:bg-gray-200;
   }
 
-  .btn-ghost {
-    @apply border border-line bg-surface text-ink hover:-translate-y-0.5 hover:border-ink/40;
+  .btn-outline {
+    @apply border border-gray-300 text-gray-800 hover:border-amber-400 hover:text-amber-600 hover:shadow-lg dark:border-neutral-700 dark:text-gray-200 dark:hover:text-amber-400;
   }
 
   .icon-btn {
-    @apply grid h-10 w-10 shrink-0 place-items-center rounded-full border border-line bg-surface text-muted transition-colors duration-200 hover:border-ink/40 hover:text-ink;
+    @apply grid h-10 w-10 shrink-0 place-items-center rounded-full border border-gray-200 text-gray-600 transition-all duration-300 hover:-translate-y-0.5 hover:border-blue-400/60 hover:text-blue-600 dark:border-neutral-800 dark:text-gray-400 dark:hover:text-blue-400;
   }
 
   .tag {
-    @apply inline-flex items-center rounded-md bg-raised px-2.5 py-1 font-mono text-xs text-muted;
+    @apply inline-flex items-center rounded-full border border-gray-200 bg-gray-100 px-2.5 py-0.5 text-[11px] font-medium text-gray-700 transition-transform duration-300 hover:scale-105 dark:border-neutral-700 dark:bg-neutral-800 dark:text-gray-300;
   }
 
-  .eyebrow {
-    @apply font-mono text-xs uppercase tracking-[0.14em] text-muted;
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-full border border-yellow-300/60 bg-yellow-100/90 px-2.5 py-1 text-[11px] font-semibold text-yellow-800 backdrop-blur-sm dark:border-yellow-400/30 dark:bg-yellow-500/20 dark:text-yellow-300;
   }
-
-  .link {
-    @apply inline-flex items-center gap-1 font-medium text-ink underline decoration-line decoration-1 underline-offset-4 transition-colors hover:text-accent hover:decoration-accent;
-  }
-}
-
-/* Dotted backdrop behind the hero, fading out towards the edges. */
-.dot-grid {
-  background-image: radial-gradient(color-mix(in srgb, var(--color-faint) 45%, transparent) 1px, transparent 1px);
-  background-size: 22px 22px;
-  mask-image: radial-gradient(ellipse 75% 70% at 50% 0%, #000 25%, transparent 78%);
 }
 
 /* ---------- Motion ---------- */
+
+/* Elements fade up once their section scrolls into view (see useScrollReveal). */
 .reveal {
   opacity: 0;
-  transform: translateY(18px);
+  transform: translateY(48px);
   transition:
-    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.7s ease,
     transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-  transition-delay: calc(var(--i, 0) * 70ms);
+  transition-delay: calc(var(--i, 0) * 90ms);
 }
 
 .is-visible .reveal,
@@ -132,10 +96,116 @@ body {
   transform: none;
 }
 
+/* The amber bar under section titles and the gradient bar under group titles grow in. */
+.grow-x {
+  transform: scaleX(0);
+  transition: transform 0.7s ease-out 0.2s;
+}
+
+.is-visible .grow-x {
+  transform: scaleX(1);
+}
+
+/* Skill tiles pop in one after another. */
+@keyframes skill-pop {
+  0% {
+    opacity: 0;
+    filter: blur(5px);
+    transform: translateY(18px) scale(0.65);
+  }
+  70% {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(-3px) scale(1.05);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+  }
+}
+
+.pop {
+  opacity: 0;
+}
+
+.is-visible .pop {
+  animation: skill-pop 0.6s ease-out both;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+
+@keyframes icon-wave {
+  0%,
+  100% {
+    transform: none;
+  }
+  30% {
+    transform: translateY(-3px) rotate(-8deg);
+  }
+  60% {
+    transform: rotate(6deg);
+  }
+}
+
+.group:hover .icon-wave {
+  animation: icon-wave 0.6s ease-in-out;
+}
+
+/* Cards rise in, then a light sheen sweeps across them once. */
+@keyframes card-rise {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes card-shine {
+  from {
+    transform: translateX(0) skewX(-20deg);
+  }
+  to {
+    transform: translateX(450%) skewX(-20deg);
+  }
+}
+
+.rise {
+  opacity: 0;
+}
+
+.is-visible .rise {
+  animation: card-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--i, 0) * 130ms);
+}
+
+.shine {
+  transform: translateX(0) skewX(-20deg);
+}
+
+.is-visible .shine {
+  animation: card-shine 1.2s ease-in-out both;
+  animation-delay: calc(var(--i, 0) * 130ms + 600ms);
+}
+
+/* The experience timeline draws itself downwards. */
+.draw-y {
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 1.2s ease-out 0.2s;
+}
+
+.is-visible .draw-y {
+  transform: scaleY(1);
+}
+
+/* Hero entrance. */
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(24px);
   }
   to {
     opacity: 1;
@@ -145,7 +215,32 @@ body {
 
 .animate-rise {
   animation: rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
-  animation-delay: calc(var(--i, 0) * 80ms);
+  animation-delay: calc(var(--i, 0) * 110ms);
+}
+
+/* Mouse-shaped scroll hint at the bottom of the hero. */
+@keyframes scroll-wheel {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 0);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, 8px);
+  }
+}
+
+.scroll-hint {
+  @apply relative block h-[38px] w-[26px] rounded-[20px] border-2 border-black/30 transition-colors hover:border-black/60 dark:border-white/30 dark:hover:border-white/60;
+}
+
+.scroll-hint::before {
+  content: "";
+  @apply absolute top-1.5 left-1/2 h-[7px] w-0.5 rounded bg-black/30 dark:bg-white/30;
+  animation: scroll-wheel 1.5s ease-in-out infinite;
 }
 
 @keyframes loader {
@@ -155,6 +250,16 @@ body {
   to {
     transform: translateX(200%);
   }
+}
+
+/* Project details modal. */
+dialog::backdrop {
+  background: rgb(2 6 23 / 0.6);
+  backdrop-filter: blur(4px);
+}
+
+dialog[open] {
+  animation: rise 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @media (prefers-reduced-motion: reduce) {

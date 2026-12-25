@@ -5,12 +5,19 @@
     "title": "Software Engineer",
     "location": "Dhaka, Bangladesh",
     "timezone": "UTC+6",
-    "tagline": "Full-stack developer building scalable web applications with Spring Boot, FastAPI, React, and Next.js.",
+    "tagline": "Backend-focused software engineer building secure, scalable services with Java, Spring Boot, FastAPI, and Flask — and the React and Next.js frontends that sit on top of them.",
     "summary": [
-      "I’m a software engineer at Dynamic Solution Innovators (DSi) in Dhaka, where I build backend services with Java and Spring Boot for a US-based client.",
-      "I hold a B.Sc. in Computer Science and Engineering from the University of Dhaka. I enjoy designing clean REST APIs, getting authentication right with JWT and OAuth 2.0, automating repetitive work with Bash, and shipping services with Docker, Linux, and CI/CD.",
+      "I’m a Software Engineer I at Dynamic Solution Innovators (DSi) in Dhaka, where I work on backend development with Java and Spring Boot for a project serving a US-based client.",
+      "My experience spans backend services in Spring Boot, FastAPI, and Flask, alongside frontend work in React and Next.js. I’m comfortable across the delivery pipeline too: RESTful API design, Bash automation, CI/CD, Docker, Kubernetes, and deployment.",
+      "I hold a B.Sc. in Computer Science and Engineering from the University of Dhaka and have a strong foundation in data structures, algorithms, and system design. I’m especially interested in cybersecurity, secure coding, and AI-driven technologies.",
       "Beyond day-to-day engineering, I’ve published research on long-video question answering, served as President of the CSEDU Students’ Club, and still enjoy competitive programming."
-    ]
+    ],
+    "roles": [
+      "Software Engineer",
+      "Backend Developer",
+      "Problem Solver"
+    ],
+    "closing": "Let’s build secure, reliable software together."
   },
   "contact": {
     "email": "srayhan706@gmail.com",
@@ -19,16 +26,17 @@
     "linkedin": "https://www.linkedin.com/in/srayhan",
     "leetcode": "https://leetcode.com/u/rayhansharif/",
     "codeforces": "https://codeforces.com/profile/sharifrayhan",
-    "resume": "/mdsharifulisalmrayhangp.pdf"
+    "resume": "/mdsharifulisalmrayhangp.pdf",
+    "portfolio": "https://rayhan706.vercel.app/"
   },
   "experience": [
     {
-      "role": "Software Engineer Level-I",
+      "role": "Software Engineer I",
       "organization": "Dynamic Solution Innovators (DSi)",
       "location": "Dhaka, Bangladesh",
       "period": "July 2026 – Present",
       "highlights": [
-        "Contribute to backend development with Java and Spring Boot on a project for a US-based client.",
+        "Contribute to backend development using Java and Spring Boot for a project serving a US-based client.",
         "Automated the generation of digital transaction statements for US customers using Bash scripting."
       ]
     }
@@ -38,7 +46,7 @@
       "degree": "B.Sc. in Computer Science and Engineering",
       "institution": "University of Dhaka",
       "location": "Dhaka, Bangladesh",
-      "period": "Jan 2022 – Jan 2026",
+      "period": "January 2022 – January 2026",
       "cgpa": "3.39/4.00"
     }
   ],
@@ -49,12 +57,16 @@
       "C",
       "C++",
       "JavaScript",
-      "SQL",
       "Perl"
     ],
-    "scripting_automation": [
-      "Bash Scripting",
-      "Perl Scripting"
+    "backend": [
+      "Spring Boot",
+      "Spring Security",
+      "FastAPI",
+      "Flask",
+      "RESTful APIs",
+      "JWT",
+      "OAuth 2.0"
     ],
     "frontend": [
       "React.js",
@@ -62,26 +74,23 @@
       "HTML5",
       "CSS3"
     ],
-    "backend": [
-      "Spring Boot",
-      "Spring Security",
-      "FastAPI",
-      "Flask",
-      "REST APIs",
-      "JWT",
-      "OAuth 2.0"
-    ],
     "databases": [
       "MySQL",
-      "PostgreSQL"
+      "PostgreSQL",
+      "SQL"
     ],
     "devops": [
       "Docker",
-      "Docker Compose",
+      "Kubernetes",
       "Linux",
-      "VPS Deployment",
+      "CI/CD",
+      "GitHub Actions",
       "DigitalOcean",
-      "CI/CD"
+      "VPS Deployment"
+    ],
+    "scripting_automation": [
+      "Bash Scripting",
+      "Perl Scripting"
     ],
     "tools": [
       "Git",
@@ -104,7 +113,7 @@
   "projects": [
     {
       "title": "ToToCompany — Travel & Flight Booking Platform",
-      "description": "A full-stack travel web application for exploring global landmarks, browsing flight information, and managing user profiles with secure authentication.",
+      "description": "A full-stack travel web application for exploring global landmarks, browsing flight information, and managing user profiles.",
       "highlights": [
         "Developed REST APIs using Spring Boot and MySQL for backend services and user management.",
         "Implemented landmark exploration with search and filtering, along with a flight search interface.",
@@ -125,10 +134,10 @@
     },
     {
       "title": "CSEDU Department Website",
-      "description": "A collaborative project building the official website of the University of Dhaka’s CSE department, covering user management, academic resources, announcements, and event scheduling.",
+      "description": "Contributed to the official website of the University of Dhaka’s CSE department, covering user management, academic resources, announcements, and event scheduling.",
       "highlights": [
         "Designed and implemented REST APIs for the meetings, events, and announcements modules.",
-        "Developed the meetings, events, and announcements pages and integrated them with the backend APIs."
+        "Developed the meetings, events, and announcements pages and integrated them with backend APIs."
       ],
       "tech": [
         "Python",
@@ -143,7 +152,7 @@
       "description": "Flask-based backend system with REST APIs designed using a modular and scalable architecture for efficient data handling.",
       "highlights": [
         "Designed and implemented RESTful APIs in Flask for core marketplace functionality.",
-        "Structured the backend with a modular architecture for scalability and maintainability.",
+        "Structured the backend with a modular architecture to improve scalability and maintainability.",
         "Handled data processing and routing for client-server communication."
       ],
       "tech": [

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 
-const THEME_COLOR = { light: '#fafafa', dark: '#0a0c10' }
+const THEME_COLOR = { light: '#ffffff', dark: '#000000' }
 
 // The initial theme is set on <html> by the inline script in index.html (saved choice, else system preference).
 export function useTheme() {
